@@ -10,3 +10,4 @@ target/
 *.zip
 application.properties
 application-local.properties
+postman/LMS-Final.json
