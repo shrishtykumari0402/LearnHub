@@ -1,0 +1,933 @@
+:where(body:not(:has(.lh))) * {
+  box-sizing: border-box;
+}
+:root {
+  font-family: "DM Sans Variable", sans-serif;
+  color: #10262d;
+  background: #f7f7f1;
+  --ink: #10262d;
+  --indigo: #196f68;
+  --muted: #53696e;
+  --line: #dce6e2;
+  --rail: 238px;
+  font-size: 15px;
+}
+body {
+  margin: 0;
+}
+:where(body:not(:has(.lh))) h1,
+:where(body:not(:has(.lh))) h2,
+:where(body:not(:has(.lh))) p {
+  margin: 0;
+}
+:where(body:not(:has(.lh))) h1 {
+  font-size: clamp(1.65rem, 2.3vw, 2.28rem);
+  letter-spacing: -0.05em;
+}
+:where(body:not(:has(.lh))) h2 {
+  font-size: 1.3rem;
+  letter-spacing: -0.035em;
+}
+:where(body:not(:has(.lh))) p {
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0.8rem 0;
+}
+:where(body:not(:has(.lh))) small {
+  font-size: 0.88rem;
+  color: var(--muted);
+  display: block;
+  line-height: 1.55;
+}
+:where(body:not(:has(.lh))) a {
+  color: var(--indigo);
+  font-weight: 650;
+  text-decoration: none;
+}
+:where(body:not(:has(.lh))) a:hover {
+  text-decoration: underline;
+}
+:where(body:not(:has(.lh))) svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  stroke-width: 1.85;
+}
+:where(body:not(:has(.lh))) button,
+:where(body:not(:has(.lh))) .button,
+:where(body:not(:has(.lh))) .inline,
+:where(body:not(:has(.lh))) .actions,
+:where(body:not(:has(.lh))) .between,
+:where(body:not(:has(.lh))) .row,
+:where(body:not(:has(.lh))) .brand,
+:where(body:not(:has(.lh))) header,
+:where(body:not(:has(.lh))) .identity,
+:where(body:not(:has(.lh))) .tile,
+:where(body:not(:has(.lh))) .avatar,
+:where(body:not(:has(.lh))) .chart,
+:where(body:not(:has(.lh))) nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+:where(body:not(:has(.lh))) button,
+:where(body:not(:has(.lh))) .button {
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 650;
+  cursor: pointer;
+  border: 0;
+  background: var(--indigo);
+  color: white;
+  border-radius: 10px;
+  padding: 11px 17px;
+  justify-content: center;
+  transition:
+    background 0.16s,
+    transform 0.16s;
+}
+:where(body:not(:has(.lh))) button:hover,
+:where(body:not(:has(.lh))) .button:hover {
+  transform: translateY(-1px);
+  background: #0d3b47;
+  text-decoration: none;
+}
+:where(body:not(:has(.lh))) button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+:where(body:not(:has(.lh))) .plain {
+  color: #425c60;
+  background: transparent;
+  padding: 7px;
+}
+:where(body:not(:has(.lh))) .soft,
+:where(body:not(:has(.lh))) .plain:hover {
+  background: #e5f1ed;
+  color: var(--indigo);
+}
+:where(body:not(:has(.lh))) .danger {
+  color: #ad3743;
+}
+:where(body:not(:has(.lh))) .soft:hover {
+  background: #c9dfd9;
+}
+:where(body:not(:has(.lh))) .actions {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+:where(body:not(:has(.lh))) .between {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+:where(body:not(:has(.lh))) .inline {
+  gap: 5px;
+}
+:where(body:not(:has(.lh))) input,
+:where(body:not(:has(.lh))) textarea,
+:where(body:not(:has(.lh))) select {
+  width: 100%;
+  background: white;
+  color: var(--ink);
+  border: 1px solid #cbdad6;
+  font: inherit;
+  padding: 12px 14px;
+  border-radius: 10px;
+  min-width: 0;
+}
+:where(body:not(:has(.lh))) textarea {
+  resize: vertical;
+}
+:where(body:not(:has(.lh))) label {
+  display: grid;
+  gap: 7px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+:where(body:not(:has(.lh))) label input,
+:where(body:not(:has(.lh))) textarea,
+:where(body:not(:has(.lh))) select {
+  font-weight: 400;
+}
+:where(body:not(:has(.lh))) :focus-visible {
+  outline: 3px solid #2b877e;
+  outline-offset: 2px;
+}
+:where(body:not(:has(.lh))) form,
+:where(body:not(:has(.lh))) .stack,
+:where(body:not(:has(.lh))) .entry > div,
+:where(body:not(:has(.lh))) article,
+:where(body:not(:has(.lh))) .card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+:where(body:not(:has(.lh))) form {
+  margin-top: 20px;
+  gap: 15px;
+}
+:where(body:not(:has(.lh))) dialog {
+  width: min(94vw, 490px);
+  border: 0;
+  color: inherit;
+  border-radius: 22px;
+  padding: 26px;
+  box-shadow: 0 24px 100px #17193333;
+}
+:where(body:not(:has(.lh))) dialog::backdrop,
+:where(body:not(:has(.lh))) .shade {
+  background: #16133370;
+  backdrop-filter: blur(3px);
+}
+:where(body:not(:has(.lh))) summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--indigo);
+}
+:where(body:not(:has(.lh))) .brand {
+  font-size: 1.58rem;
+  font-weight: 850;
+  letter-spacing: -0.055em;
+  gap: 0;
+}
+:where(body:not(:has(.lh))) .brand span {
+  color: var(--indigo);
+}
+:where(body:not(:has(.lh))) .brand svg {
+  width: 38px;
+  height: 38px;
+  margin-right: 9px;
+  stroke: var(--indigo);
+  fill: #f3b23e;
+}
+:where(body:not(:has(.lh))) aside {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--rail);
+  background: #fff;
+  border-right: 1px solid var(--line);
+  padding: 22px 16px;
+  display: flex;
+  flex-direction: column;
+  z-index: 4;
+  overflow-y: auto;
+}
+:where(body:not(:has(.lh))) aside .brand {
+  padding-left: 11px;
+  margin-bottom: 42px;
+}
+:where(body:not(:has(.lh))) .eyebrow {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  font-weight: 750;
+  letter-spacing: 0.135em;
+}
+:where(body:not(:has(.lh))) aside .eyebrow {
+  padding: 0 14px 14px;
+  color: var(--muted);
+}
+:where(body:not(:has(.lh))) nav a,
+:where(body:not(:has(.lh))) .exit {
+  padding: 14px;
+  gap: 13px;
+  border-radius: 11px;
+  color: #405b5e;
+  font-weight: 550;
+  margin-bottom: 6px;
+}
+:where(body:not(:has(.lh))) nav a:hover {
+  background: #eaf3ef;
+  text-decoration: none;
+}
+:where(body:not(:has(.lh))) nav a.active {
+  background: var(--indigo);
+  color: white;
+  box-shadow: 0 5px 12px #413d9420;
+}
+:where(body:not(:has(.lh))) .exit {
+  margin-top: auto;
+  justify-content: start;
+}
+:where(body:not(:has(.lh))) .mobile {
+  display: none;
+}
+:where(body:not(:has(.lh))) main {
+  margin-left: var(--rail);
+}
+:where(body:not(:has(.lh))) header {
+  padding: 17px 3%;
+  background: white;
+  border-bottom: 1px solid var(--line);
+  gap: 16px;
+  min-height: 82px;
+}
+:where(body:not(:has(.lh))) header b {
+  font-size: 1.24rem;
+  letter-spacing: -0.035em;
+  margin-right: auto;
+}
+:where(body:not(:has(.lh))) .search {
+  position: relative;
+  width: min(24vw, 330px);
+}
+:where(body:not(:has(.lh))) .search > svg {
+  position: absolute;
+  top: 12px;
+  left: 13px;
+  color: var(--muted);
+}
+:where(body:not(:has(.lh))) .search input {
+  background: #f7f9f7;
+  padding-left: 43px;
+  font-size: 0.94rem;
+}
+:where(body:not(:has(.lh))) .matches {
+  position: absolute;
+  top: 110%;
+  left: 0;
+  right: 0;
+  background: white;
+  z-index: 3;
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 22px #29295a12;
+  border-radius: 12px;
+  padding: 15px;
+  display: grid;
+  gap: 15px;
+  max-height: 45vh;
+  overflow: auto;
+}
+:where(body:not(:has(.lh))) .identity {
+  border-left: 1px solid var(--line);
+  padding-left: 18px;
+}
+:where(body:not(:has(.lh))) .avatar {
+  background: #dfece7;
+  color: #14534c;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  justify-content: center;
+  font-weight: 750;
+}
+:where(body:not(:has(.lh))) article {
+  padding: 28px 3% 60px;
+  gap: 22px;
+  max-width: 1550px;
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+:where(body:not(:has(.lh))) .demo {
+  width: fit-content;
+  color: #176459;
+  background: #e4f1ec;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+:where(body:not(:has(.lh))) .stats,
+:where(body:not(:has(.lh))) .duo,
+:where(body:not(:has(.lh))) .grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+:where(body:not(:has(.lh))) .duo {
+  grid-template-columns: minmax(0, 1.52fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 22px;
+}
+:where(body:not(:has(.lh))) .grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr));
+}
+:where(body:not(:has(.lh))) .stats > div,
+:where(body:not(:has(.lh))) .panel,
+:where(body:not(:has(.lh))) .empty {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  padding: 22px;
+  box-shadow: 0 4px 14px #29246705;
+  min-width: 0;
+}
+:where(body:not(:has(.lh))) .stats > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 16px;
+}
+:where(body:not(:has(.lh))) .stats b {
+  font-size: 1.92rem;
+  letter-spacing: -0.05em;
+}
+:where(body:not(:has(.lh))) .stats small {
+  font-weight: 550;
+}
+:where(body:not(:has(.lh))) .tile {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  justify-content: center;
+  background: #dfece7;
+  color: var(--indigo);
+  flex: none;
+}
+:where(body:not(:has(.lh))) .stats .tile {
+  height: 49px;
+  width: 49px;
+  border-radius: 15px;
+}
+:where(body:not(:has(.lh))) .stats svg {
+  width: 25px;
+  height: 25px;
+}
+:where(body:not(:has(.lh))) .stats > div:nth-child(even) .tile,
+:where(body:not(:has(.lh))) .task:nth-child(even) .tile {
+  background: #ffede9;
+  color: #bc5141;
+}
+:where(body:not(:has(.lh))) .hero,
+:where(body:not(:has(.lh))) .art,
+:where(body:not(:has(.lh))) .cover {
+  background: linear-gradient(115deg, #0d3b47 0%, #14545a 51%, #2b877e 100%);
+  color: white;
+}
+:where(body:not(:has(.lh))) .hero {
+  position: relative;
+  border-radius: 19px;
+  overflow: hidden;
+  min-height: 268px;
+  display: flex;
+  align-items: center;
+  padding: 30px;
+}
+:where(body:not(:has(.lh))) .hero:before,
+:where(body:not(:has(.lh))) .art:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-radial-gradient(
+    ellipse at 90% 120%,
+    transparent 0 39px,
+    #fff2 40px,
+    transparent 41px 57px
+  );
+  mask-image: linear-gradient(90deg, transparent, #000);
+}
+:where(body:not(:has(.lh))) .hero > div {
+  width: 62%;
+  position: relative;
+  z-index: 1;
+}
+:where(body:not(:has(.lh))) .hero .eyebrow {
+  color: #ccf0e6;
+}
+:where(body:not(:has(.lh))) .hero h2 {
+  font-size: clamp(1.5rem, 2.1vw, 2.2rem);
+  line-height: 1.12;
+  margin-top: 13px;
+}
+:where(body:not(:has(.lh))) .hero p,
+:where(body:not(:has(.lh))) .art p {
+  color: #e4f3ed;
+}
+:where(body:not(:has(.lh))) .hero img {
+  position: absolute;
+  width: 39%;
+  height: 89%;
+  right: 1.8%;
+  bottom: 4%;
+  object-fit: contain;
+}
+:where(body:not(:has(.lh))) .hero .button {
+  background: white;
+  color: #0d3b47;
+  width: fit-content;
+  margin-top: 22px;
+}
+:where(body:not(:has(.lh))) .hero .button:hover {
+  background: #e4f3ed;
+}
+:where(body:not(:has(.lh))) .panel > .between:first-child {
+  margin-bottom: 13px;
+}
+:where(body:not(:has(.lh))) .between > a {
+  font-size: 0.9rem;
+}
+:where(body:not(:has(.lh))) .row {
+  padding: 16px 0;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: inherit;
+}
+:where(body:not(:has(.lh))) .row + .row,
+:where(body:not(:has(.lh))) .task + .task {
+  border-top: 1px solid var(--line);
+}
+:where(body:not(:has(.lh))) .row:last-child {
+  padding-bottom: 4px;
+}
+:where(body:not(:has(.lh))) .grow {
+  flex: 1;
+  min-width: min(125px, 100%);
+}
+:where(body:not(:has(.lh))) .grow a {
+  color: var(--ink);
+}
+:where(body:not(:has(.lh))) .row small {
+  margin-top: 4px;
+  font-weight: 450;
+}
+:where(body:not(:has(.lh))) .task {
+  padding-bottom: 13px;
+}
+:where(body:not(:has(.lh))) .task:last-child {
+  padding-bottom: 0;
+}
+:where(body:not(:has(.lh))) .task strong,
+:where(body:not(:has(.lh))) .row strong {
+  font-weight: 650;
+}
+:where(body:not(:has(.lh))) .task b {
+  font-size: 1.4rem;
+  color: var(--indigo);
+}
+:where(body:not(:has(.lh))) .badge {
+  display: inline-block;
+  text-transform: capitalize;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #115149;
+  border-radius: 20px;
+  background: #e5f3ed;
+  padding: 5px 11px;
+  width: fit-content;
+}
+:where(body:not(:has(.lh))) .ACTIVE,
+:where(body:not(:has(.lh))) .EVALUATED,
+:where(body:not(:has(.lh))) .COMPLETED,
+:where(body:not(:has(.lh))) .ENROLLED {
+  background: #e2f6ed;
+  color: #146149;
+}
+:where(body:not(:has(.lh))) .OVERDUE,
+:where(body:not(:has(.lh))) .INACTIVE,
+:where(body:not(:has(.lh))) .UNAVAILABLE {
+  background: #ffebe6;
+  color: #963c37;
+}
+:where(body:not(:has(.lh))) .text {
+  white-space: pre-wrap;
+}
+:where(body:not(:has(.lh))) .panel > .actions {
+  margin: 22px 0;
+}
+:where(body:not(:has(.lh))) .panel .empty {
+  border: none;
+  padding: 8px 0;
+  box-shadow: none;
+}
+:where(body:not(:has(.lh))) .card {
+  gap: 13px;
+}
+:where(body:not(:has(.lh))) .card p {
+  margin: 0;
+}
+:where(body:not(:has(.lh))) .card .between {
+  margin-top: auto;
+}
+:where(body:not(:has(.lh))) .cover {
+  padding: 24px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+:where(body:not(:has(.lh))) .cover svg {
+  height: 40px;
+  width: 40px;
+}
+:where(body:not(:has(.lh))) progress {
+  accent-color: var(--indigo);
+  width: 100%;
+}
+:where(body:not(:has(.lh))) .chart {
+  justify-content: center;
+  gap: 32px;
+  padding: 17px 0;
+}
+:where(body:not(:has(.lh))) .donut {
+  width: 135px;
+  aspect-ratio: 1;
+  background: conic-gradient(var(--indigo) var(--angle), #f3b23e 0);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+:where(body:not(:has(.lh))) .donut b {
+  background: white;
+  padding: 25%;
+  width: 76%;
+  height: 76%;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+}
+:where(body:not(:has(.lh))) .error,
+:where(body:not(:has(.lh))) .success {
+  color: #91382d;
+  background: #ffebe8;
+  border-radius: 10px;
+  padding: 13px;
+}
+:where(body:not(:has(.lh))) .error summary,
+:where(body:not(:has(.lh))) .error p {
+  color: inherit;
+}
+:where(body:not(:has(.lh))) .success {
+  color: #155d47;
+  background: #ddf7ed;
+}
+:where(body:not(:has(.lh))) .auth {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100dvh;
+  background: white;
+}
+:where(body:not(:has(.lh))) .art,
+:where(body:not(:has(.lh))) .entry {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  padding: 8%;
+  position: relative;
+}
+:where(body:not(:has(.lh))) .art {
+  overflow: hidden;
+  justify-content: space-between;
+  gap: 36px;
+}
+:where(body:not(:has(.lh))) .art > * {
+  z-index: 1;
+}
+:where(body:not(:has(.lh))) .art .brand span {
+  color: #dfece7;
+}
+:where(body:not(:has(.lh))) .art .brand svg {
+  stroke: white;
+  fill: none;
+}
+:where(body:not(:has(.lh))) .art img {
+  width: min(80%, 410px);
+  align-self: center;
+}
+:where(body:not(:has(.lh))) .art h1 {
+  font-size: clamp(3rem, 5vw, 5.5rem);
+  line-height: 1;
+}
+:where(body:not(:has(.lh))) .art p {
+  font-size: 1.14rem;
+}
+:where(body:not(:has(.lh))) .entry {
+  align-items: center;
+}
+:where(body:not(:has(.lh))) .entry > div {
+  width: min(100%, 390px);
+  gap: 14px;
+}
+:where(body:not(:has(.lh))) .entry .brand {
+  display: none;
+}
+:where(body:not(:has(.lh))) .entry p {
+  margin: 0;
+}
+:where(body:not(:has(.lh))) .entry form {
+  margin: 12px 0;
+}
+@media (max-width: 1200px) {
+  :root {
+    --rail: 208px;
+    font-size: 14px;
+  }
+  :where(body:not(:has(.lh))) .stats > div {
+    padding: 14px;
+    gap: 9px;
+  }
+  :where(body:not(:has(.lh))) .stats .tile {
+    width: 39px;
+    height: 39px;
+  }
+  :where(body:not(:has(.lh))) .stats,
+  :where(body:not(:has(.lh))) .duo {
+    gap: 13px;
+  }
+  :where(body:not(:has(.lh))) .panel {
+    padding: 17px;
+  }
+  :where(body:not(:has(.lh))) .hero {
+    padding: 20px;
+  }
+  :where(body:not(:has(.lh))) .identity > div {
+    display: none;
+  }
+  :where(body:not(:has(.lh))) aside {
+    padding: 20px 10px;
+  }
+}
+@media (max-width: 1020px) {
+  :where(body:not(:has(.lh))) main {
+    margin: 0;
+  }
+  :where(body:not(:has(.lh))) aside {
+    display: none;
+  }
+  :where(body:not(:has(.lh))) aside.open {
+    display: flex;
+  }
+  :where(body:not(:has(.lh))) .shade {
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    width: 100%;
+    border-radius: 0;
+  }
+  :where(body:not(:has(.lh))) .mobile {
+    display: flex;
+  }
+  :where(body:not(:has(.lh))) .shade:hover {
+    background: #16133370;
+  }
+  :where(body:not(:has(.lh))) .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  :where(body:not(:has(.lh))) .duo,
+  :where(body:not(:has(.lh))) .auth {
+    grid-template-columns: 1fr;
+  }
+  :where(body:not(:has(.lh))) .art {
+    display: none;
+  }
+  :where(body:not(:has(.lh))) .entry .brand {
+    display: flex;
+    margin-bottom: 24px;
+  }
+  :where(body:not(:has(.lh))) .entry {
+    padding: 7%;
+  }
+  :where(body:not(:has(.lh))) header {
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 12px 4%;
+  }
+  :where(body:not(:has(.lh))) header b {
+    font-size: 1.05rem;
+  }
+  :where(body:not(:has(.lh))) .identity {
+    padding-left: 6px;
+    border: 0;
+  }
+  :where(body:not(:has(.lh))) .avatar {
+    height: 34px;
+    width: 34px;
+  }
+  :where(body:not(:has(.lh))) .search {
+    order: 5;
+    width: 100%;
+    margin-top: 5px;
+  }
+  :where(body:not(:has(.lh))) article {
+    padding: 18px 4% 48px;
+    gap: 16px;
+  }
+  :where(body:not(:has(.lh))) .welcome small {
+    display: none;
+  }
+  :where(body:not(:has(.lh))) .hero {
+    min-height: 225px;
+  }
+  :where(body:not(:has(.lh))) .hero img {
+    width: 38%;
+  }
+  :where(body:not(:has(.lh))) .hero .button {
+    padding: 10px 12px;
+  }
+  :where(body:not(:has(.lh))) .stats small {
+    font-size: 0.78rem;
+  }
+  :where(body:not(:has(.lh))) .stats > div {
+    padding: 11px;
+  }
+  :where(body:not(:has(.lh))) .stats b {
+    font-size: 1.5rem;
+  }
+  :where(body:not(:has(.lh))) .stats .tile {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+  }
+  :where(body:not(:has(.lh))) .stats .tile svg {
+    width: 19px;
+  }
+  :where(body:not(:has(.lh))) .row {
+    gap: 9px;
+  }
+  :where(body:not(:has(.lh))) .row .actions {
+    width: 100%;
+  }
+  :where(body:not(:has(.lh))) .row button {
+    padding: 9px;
+  }
+  :where(body:not(:has(.lh))) .panel {
+    padding: 15px;
+  }
+  :where(body:not(:has(.lh))) .eyebrow {
+    font-size: 0.68rem;
+  }
+  :where(body:not(:has(.lh))) .hero h2 {
+    font-size: 1.38rem;
+  }
+  :where(body:not(:has(.lh))) .hero p {
+    font-size: 0.91rem;
+  }
+  :where(body:not(:has(.lh))) .stats {
+    gap: 9px;
+  }
+  :where(body:not(:has(.lh))) .grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 370px) {
+  :where(body:not(:has(.lh))) .stats .tile,
+  :where(body:not(:has(.lh))) .identity {
+    display: none;
+  }
+  :where(body:not(:has(.lh))) .hero {
+    padding: 15px;
+  }
+  :where(body:not(:has(.lh))) .hero .button svg {
+    display: none;
+  }
+}
+.brand svg {
+  stroke: none;
+  fill: none;
+}
+.account {
+  display: grid;
+  grid-template-columns: 46% 54%;
+  min-height: 100dvh;
+  background: #fff;
+}
+.accountLeft {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  background: linear-gradient(155deg, #0d3b47 40%, #13685f);
+  color: white;
+  padding: clamp(32px, 5vw, 92px);
+  overflow: hidden;
+}
+.accountBrand {
+  display: flex;
+  align-items: center;
+  color: white;
+  font-size: 26px;
+  letter-spacing: -1px;
+  font-weight: 800;
+  width: fit-content;
+}
+.accountBrand svg {
+  margin-right: 12px;
+  outline: 1px solid #ffffff44;
+  border-radius: 13px;
+}
+.accountBrand span,
+.accountLeft em {
+  color: #f3b23e;
+  font-style: normal;
+}
+.accountLeft small {
+  color: #afdbcf;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+.accountLeft h2 {
+  font-size: clamp(44px, 4.8vw, 86px);
+  line-height: 1.06;
+  letter-spacing: -0.055em;
+  margin: 24px 0;
+}
+.accountLeft p {
+  color: #d1e8e3;
+  font-size: 18px;
+  max-width: 420px;
+}
+.accountLeft > svg {
+  width: 100%;
+  position: absolute;
+  bottom: -15px;
+  left: 0;
+  pointer-events: none;
+}
+.accountLeft > div {
+  position: relative;
+  z-index: 1;
+  margin: 55px 0 20vh;
+}
+.accountRight {
+  display: grid;
+  place-items: center;
+  padding: 40px 24px;
+  background: #fbfcf9;
+}
+.accountRight > div {
+  width: min(420px, 100%);
+}
+.backHome {
+  display: inline-block;
+  margin-bottom: 42px;
+}
+.accountRight h1 {
+  font-size: clamp(32px, 3vw, 46px);
+  line-height: 1.08;
+}
+.accountRight form {
+  margin: 28px 0 22px;
+  display: grid;
+  gap: 18px;
+}
+.accountRight input,
+.accountRight button[type="submit"],
+.accountRight form > button {
+  min-height: 49px;
+  border-radius: 10px;
+}
+.accountRight form > a {
+  justify-self: end;
+}
+@media (max-width: 760px) {
+  .account {
+    display: block;
+    background: #fbfcf9;
+  }
+  .accountLeft {
+    padding: 18px 24px;
+  }
+  .accountLeft > div,
+  .accountLeft > svg {
+    display: none;
+  }
+  .backHome {
+    margin-bottom: 26px;
+  }
+}
+
+.submissionAnswer { min-width:0; margin:12px 0; }
+.submissionAnswer pre { white-space:pre; overflow-x:auto; max-width:100%; padding:16px; border:1px solid #dce6e2; border-radius:10px; background:#f1f7f5; color:#173b39; font: 14px/1.65 Consolas, monospace; }
+.submissionAnswer button { margin-left:auto; }
+input[type=file] { max-width:100%; }

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+target/
+.metadata/
+.settings/
+.env
+.env.*
+!.env.example
+*.log
+*.zip
+application.properties
+application-local.properties

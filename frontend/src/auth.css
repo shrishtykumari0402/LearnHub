@@ -1,0 +1,661 @@
+/* LearnHub Authentication */
+
+body:has(.lhAuth) {
+  margin: 0;
+  padding: 0;
+  background: #e1e8ec;
+}
+
+#root:has(> .lhAuth) {
+  width: 100%;
+  max-width: none;
+  border: none;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+/* Full screen background */
+
+.lhAuth {
+  box-sizing: border-box;
+  --lh-teal: #11766c;
+  --lh-gold: #f1bd70;
+  --lh-ink: #153b40;
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 50px 30px;
+  overflow: hidden;
+  background: #e1e8ec;
+  color: var(--lh-ink);
+}
+
+.lhAuth * {
+  box-sizing: border-box;
+}
+
+/* Animated silver and slate background */
+
+.lhAuth .lhBackground {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: linear-gradient(125deg, #eef1f3, #a9bec8, #dce5e9, #f1f3f4);
+  background-size: 250% 250%;
+  animation: lhSlateMove 16s ease infinite;
+}
+
+@keyframes lhSlateMove {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.lhAuth .lhTexture {
+  display: none;
+}
+
+/* Main authentication container */
+
+.lhAuth .lhShell {
+  display: grid;
+  grid-template-columns: 40% minmax(0, 1fr);
+  width: 100%;
+  max-width: 1050px;
+  min-height: 580px;
+  margin: auto;
+  overflow: hidden;
+  border: 1px solid #ffffff;
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 24px 65px #18394426, 0 8px 20px #1839440f;
+  animation: lhEnter 0.5s ease-out;
+}
+
+@keyframes lhEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Left branding panel */
+
+.lhAuth .lhBrand {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  padding: 38px;
+  overflow: hidden;
+  border: none;
+  color: #ffffff;
+  background: linear-gradient(145deg, #10343e, #12474e 70%, #206761);
+}
+
+.lhAuth .lhBrand::before,
+.lhAuth .lhBrand::after {
+  content: "";
+  display: block;
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.lhAuth .lhBrand::before {
+  inset: 0;
+  background: repeating-linear-gradient(125deg, transparent 0 27px, #ffffff0b 28px 29px);
+  mask-image: linear-gradient(transparent 15%, black);
+}
+
+.lhAuth .lhBrand::after {
+  inset: -60%;
+  background: linear-gradient(125deg, transparent 43%, #a7e3db17 48%, #f1bd7014 50%, transparent 56%);
+  animation: lhLightMove 10s ease-in-out infinite;
+}
+
+@keyframes lhLightMove {
+  0%, 100% { transform: translateX(-30%); }
+  50% { transform: translateX(30%); }
+}
+
+/* Logo */
+
+.lhAuth .lhTop {
+  display: flex;
+  align-items: center;
+}
+
+.lhAuth .lhLogo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  text-decoration: none;
+}
+
+.lhAuth .lhLogo svg {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #ffffff40;
+  border-radius: 10px;
+}
+
+/* Branding content */
+
+.lhAuth .lhHero {
+  position: relative;
+  margin: auto 0;
+  padding: 45px 0;
+}
+
+.lhAuth .lhHero small {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #b5d5cf;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 1.8px;
+}
+
+.lhAuth .lhHero small::before {
+  content: "";
+  width: 22px;
+  height: 2px;
+  flex-shrink: 0;
+  background: var(--lh-gold);
+}
+
+.lhAuth .lhHero h2 {
+  margin: 20px 0;
+  color: #ffffff;
+  font-size: clamp(30px, 3vw, 44px);
+  font-weight: 700;
+  line-height: 1.13;
+  letter-spacing: -1.5px;
+  text-align: left;
+}
+
+.lhAuth .lhHero em {
+  display: inline;
+  color: var(--lh-gold);
+  font-style: normal;
+}
+
+.lhAuth .lhHero p {
+  max-width: 300px;
+  margin: 0;
+  color: #c3d9d8;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.lhAuth .lhBrandFooter {
+  padding-top: 18px;
+  border-top: 1px solid #ffffff26;
+  color: #b5d5cf;
+  font-size: 10px;
+  letter-spacing: 1.2px;
+}
+
+/* Right form panel */
+
+.lhAuth .lhMain {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 28px 55px;
+  background: #ffffff;
+}
+
+/* Back to home */
+
+.lhAuth .lhHome {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-end;
+  gap: 7px;
+  padding: 8px 0;
+  border: none;
+  background: transparent;
+  color: #647e78;
+  font-size: 13px;
+  font-weight: 550;
+  text-decoration: none;
+}
+
+.lhAuth .lhHome:hover {
+  color: var(--lh-teal);
+}
+
+/* Form container */
+
+.lhAuth .lhCard {
+  width: 100%;
+  max-width: 410px;
+  margin: auto;
+  padding: 30px 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.lhAuth .lhCard h1 {
+  margin: 0 0 10px;
+  color: var(--lh-ink);
+  font-size: 34px;
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -1.2px;
+}
+
+.lhAuth .lhCard > p {
+  margin: 0 0 28px;
+  color: #687c76;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Form fields */
+
+.lhAuth form {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+  margin: 0 0 20px;
+}
+
+.lhAuth label,
+.lhAuth .pwLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  color: #29484b;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.lhAuth .pwLabel {
+  margin-bottom: 8px;
+}
+
+.lhAuth input {
+  width: 100%;
+  height: 50px;
+  margin: 0;
+  padding: 0 14px;
+  border: 1px solid #d5e0df;
+  border-radius: 9px;
+  outline: none;
+  background: #f7f9f9;
+  color: var(--lh-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 450;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.lhAuth input::placeholder {
+  color: #82918e;
+}
+
+.lhAuth input:hover {
+  border-color: #a9c4bd;
+}
+
+.lhAuth input:focus {
+  border-color: var(--lh-teal);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px #11766c12;
+}
+
+/* Browser autofill */
+
+.lhAuth input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #f7f9f9 inset;
+  -webkit-text-fill-color: #153b40;
+}
+
+/* Password and email icons */
+
+.lhAuth .pwField {
+  position: relative;
+  display: block;
+}
+
+.lhAuth .pwField input {
+  padding-left: 43px;
+  padding-right: 48px;
+}
+
+.lhAuth .lhInputIcon {
+  position: absolute;
+  left: 14px;
+  top: calc(50% - 9px);
+  width: 18px;
+  height: 18px;
+  color: #607b75;
+  pointer-events: none;
+}
+
+.lhAuth .pwToggle {
+  position: absolute;
+  top: calc(50% - 20px);
+  right: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  border-radius: 7px;
+  color: #607b75;
+  background: transparent;
+  cursor: pointer;
+}
+
+.lhAuth .pwToggle:hover {
+  color: var(--lh-teal);
+  background: #11766c0b;
+  transform: none;
+}
+
+.lhAuth .pwToggle svg {
+  width: 19px;
+  height: 19px;
+}
+
+.lhAuth .lhPasswordHint {
+  display: block;
+  margin-top: 5px;
+  color: #687c76;
+  font-size: 12px;
+  font-weight: 450;
+  line-height: 1.5;
+}
+
+/* Forgot password */
+
+.lhAuth form > a {
+  align-self: flex-end;
+  margin-top: -7px;
+  color: var(--lh-teal);
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+/* Submit button */
+
+.lhAuth form > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 50px;
+  margin-top: 2px;
+  padding: 14px;
+  border: none;
+  border-radius: 9px;
+  background: var(--lh-teal);
+  color: #ffffff;
+  box-shadow: none;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.lhAuth form > button:hover:not(:disabled) {
+  background: #0b5e56;
+  transform: translateY(-1px);
+}
+
+.lhAuth form > button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+/* Registration links */
+
+.lhAuth .lhCard a {
+  color: var(--lh-teal);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.lhAuth .lhCard a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lhAuth .lhCard form + p {
+  margin: 0;
+  padding-top: 18px;
+  border-top: 1px solid #e5ece9;
+  color: #687c76;
+  text-align: center;
+  font-size: 13px;
+}
+
+/* Success messages */
+
+.lhAuth .lhCard p[role="status"] {
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  border: 1px solid #11766c25;
+  border-radius: 8px;
+  color: #0b6259;
+  background: #11766c09;
+  font-size: 13px;
+}
+
+/* Error messages */
+
+.lhAuth .error {
+  padding: 12px 14px;
+  border: 1px solid #efcbc6;
+  border-radius: 8px;
+  background: #fff7f5;
+  color: #984538;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Bottom footer */
+
+.lhAuth .lhFooter {
+  position: absolute;
+  bottom: 16px;
+  left: 0;
+  width: 100%;
+  padding: 0 15px;
+  color: #526762;
+  text-align: center;
+  font-size: 11px;
+}
+
+/* Keyboard accessibility */
+
+.lhAuth a:focus-visible,
+.lhAuth button:focus-visible {
+  outline: 3px solid #e9b66b;
+  outline-offset: 3px;
+}
+
+/* Registration page */
+
+.lhAuth--register {
+  padding: 25px 30px 40px;
+}
+
+.lhAuth--register .lhMain {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.lhAuth--register .lhShell {
+  min-height: 590px;
+}
+
+.lhAuth--register .lhCard {
+  padding: 15px 0;
+}
+
+.lhAuth--register .lhCard h1 {
+  font-size: 28px;
+}
+
+.lhAuth--register .lhCard > p {
+  margin-bottom: 18px;
+}
+
+.lhAuth--register form {
+  gap: 11px;
+  margin-bottom: 15px;
+}
+
+.lhAuth--register input {
+  height: 44px;
+}
+
+.lhAuth--register form > button {
+  min-height: 46px;
+  padding: 11px 14px;
+}
+
+.lhAuth--register .lhCard form + p {
+  margin: 0;
+  padding-top: 14px;
+}
+
+/* Tablet screens */
+
+@media (max-width: 1000px) {
+  .lhAuth .lhBrand {
+    padding: 30px;
+  }
+
+  .lhAuth .lhMain {
+    padding: 25px 35px;
+  }
+
+  .lhAuth .lhHero h2 {
+    font-size: 36px;
+  }
+}
+
+/* Mobile screens */
+
+@media (max-width: 760px) {
+  .lhAuth,
+  .lhAuth--register {
+    padding: 25px 15px 45px;
+  }
+
+  .lhAuth .lhShell {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    min-height: 0;
+    border-radius: 18px;
+  }
+
+  .lhAuth .lhBrand {
+    padding: 24px;
+  }
+
+  .lhAuth .lhLogo {
+    font-size: 21px;
+  }
+
+  .lhAuth .lhLogo svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  .lhAuth .lhHero {
+    margin: 25px 0 0;
+    padding: 0;
+  }
+
+  .lhAuth .lhHero h2 {
+    font-size: 32px;
+    margin: 12px 0;
+  }
+
+  .lhAuth .lhHero p {
+    font-size: 13px;
+  }
+
+  .lhAuth .lhBrandFooter {
+    display: none;
+  }
+
+  .lhAuth .lhMain {
+    padding: 22px 25px;
+  }
+
+  .lhAuth .lhCard {
+    padding: 25px 0 15px;
+  }
+
+  .lhAuth .lhCard h1 {
+    font-size: 29px;
+  }
+
+  .lhAuth input {
+    font-size: 16px;
+  }
+
+  .lhAuth .lhHome {
+    font-size: 12px;
+  }
+
+  .lhAuth--register .lhShell {
+    min-height: 0;
+  }
+
+  .lhAuth--register .lhMain {
+    padding: 22px 25px;
+  }
+
+  .lhAuth--register input {
+    height: 48px;
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .lhAuth *,
+  .lhAuth *::before,
+  .lhAuth *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

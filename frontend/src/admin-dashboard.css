@@ -1,0 +1,73 @@
+.workspace article:has(.adminOverview) { max-width: 2100px; width:100%; padding-block:16px; gap:14px; }
+.adminOverview {
+  display:grid;
+  grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);
+  gap:14px;
+}
+.adminOverview .panel:last-child {display:flex;flex-direction:column;container-type:inline-size}
+.adminOverview .chart {flex:1;gap:clamp(18px,6cqw,44px);padding:2px 0}
+.adminOverview .donut {width:clamp(110px,27cqw,134px)}
+.adminOverview .donut b {padding:0;align-content:center;font-size:24px}
+.adminOverview .donut small {font-size:11px;font-weight:500;color:#526864}
+.adminLegend {display:grid;gap:16px;min-width:34%}
+.adminLegend span {display:flex;align-items:center;gap:10px}
+.adminLegend span::before {content:"";width:11px;height:11px;border-radius:50%;background:var(--indigo)}
+.adminLegend span+span::before {background:#f3b23e}
+.adminLegend strong {margin-left:auto;font-size:20px}
+.adminRecent .panel {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px}
+.adminRecent .panel > :first-child,.adminRecent .empty {grid-column:1/-1}
+@container(max-width:320px){
+  .adminOverview .chart {flex-direction:column}
+  .adminLegend {width:85%;gap:6px}
+}
+@media(max-width:1050px){
+  .adminOverview,.adminRecent .panel {grid-template-columns:minmax(0,1fr)}
+}
+.adminOverview .between a,.adminRecent .between a {display:inline-flex;align-items:center;gap:4px}
+.workspace article:has(.adminWelcome) > .welcome { display:none; }
+.adminWelcome {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  border-radius:17px;
+  padding:15px 22px;
+  background:
+    linear-gradient(105deg,#10524f 26%,transparent 96%),
+    repeating-linear-gradient(124deg,transparent 0 15px,#ffffff19 16px 17px),
+    linear-gradient(115deg,#12514e,#258277);
+}
+.adminWelcome h1 { color:#fff; margin:4px 0 0; font-size:clamp(21px,1.75vw,26px); line-height:1.2; }
+.adminDate,.adminActions { display:flex;align-items:center;gap:10px;flex-wrap:wrap; }
+.adminDate { color:#e3f8f4;font-size:13px; }
+.adminDate svg { color:#ffd18a; }
+.adminWelcome .adminActions button { background:white;color:#0b534c;min-height:38px;padding:8px 14px;font-size:14px;border:1px solid white; }
+.adminWelcome .adminActions button+button { background:#114f4c80;color:white;border-color:#ffffff99; }
+.adminWelcome .adminActions button:hover { background:#e1f7ef;color:#124640; }
+@media(max-width:520px){
+ .adminActions {width:100%}
+ .adminActions button {flex:1 1 120px;font-size:13px;padding:9px}
+ .adminDate {font-size:12px}
+}
+@media(min-width:1051px){.adminRecent .panel > .row:nth-child(3){border-top:0}}
+
+.workspace main:has(.adminWelcome) > header { min-height:64px; padding-block:10px; }
+.adminWelcome + .stats {gap:14px}
+.adminWelcome + .stats > div {padding:12px 16px;gap:12px;border-radius:13px}
+.adminWelcome + .stats b {font-size:23px;line-height:1.15}
+.adminWelcome + .stats .tile {width:38px;height:38px;border-radius:10px}
+.adminWelcome + .stats svg {width:20px;height:20px}
+:is(.adminRecent,.adminOverview) .panel {padding:14px 20px;border-radius:14px}
+:is(.adminRecent,.adminOverview) .panel > .between:first-child {margin-bottom:5px}
+:is(.adminRecent,.adminOverview) .panel h2 {font-size:17px}
+:is(.adminRecent,.adminOverview) .panel .row {padding:8px 0;gap:10px}
+:is(.adminRecent,.adminOverview) .grow strong {font-size:14px}
+:is(.adminRecent,.adminOverview) .grow small {font-size:13px}
+.adminOverview .tile {width:36px;height:36px}
+@media(max-width:520px){
+  .adminWelcome {padding:16px}
+  .adminWelcome + .stats > div {padding:12px 8px;gap:7px}
+  .adminWelcome + .stats .tile {width:30px;height:30px}
+  .adminWelcome + .stats small {font-size:12px}
+}

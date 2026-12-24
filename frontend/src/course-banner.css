@@ -1,0 +1,102 @@
+.workspace .courseBanner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: clamp(20px, 2vw, 30px);
+  border: 1px solid #d4e6e1;
+  border-radius: 16px;
+  background: #eaf5f2;
+  color: #143b38;
+}
+.courseBanner > div {
+  flex: 1 1 300px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.workspace .courseBanner .eyebrow {
+  color: #166b63;
+  font-size: 11px;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+.workspace .courseBanner h2 {
+  font-size: clamp(21px, 1.6vw, 27px);
+  line-height: 1.2;
+  margin: 9px 0 12px;
+}
+.workspace .courseBanner p {
+  margin: 0;
+  color: #385d5b;
+  font-size: 15px;
+}
+.courseBanner p b {
+  border-right: 1px solid #a7c8c0;
+  margin-right: 10px;
+  padding-right: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.workspace .courseBanner .button {
+  background: #146e65;
+  color: white;
+  white-space: nowrap;
+}
+.workspace .courseBanner .button:hover { background: #105951; }
+.workspace .coursePath {
+  display:block;
+  padding:0;
+  background:white;
+  overflow:hidden;
+  container-type:inline-size;
+}
+.coursePath .pathHead {
+  padding:26px 30px;
+  color:white;
+  background:
+    linear-gradient(100deg,#10544f 30%,transparent 100%),
+    repeating-linear-gradient(124deg,transparent 0 15px,#ffffff1c 16px 17px),
+    linear-gradient(115deg,#12514e,#26887e);
+}
+.pathLabel,.pathHeading,.pathLinks,.pathMark {display:flex;align-items:center;gap:10px}
+.pathLabel {color:#e1faf3;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.pathLabel svg {color:#ffca72}
+.workspace .coursePath h2 {color:white;margin:14px 0 20px;font-size:clamp(23px,4cqw,31px)}
+.workspace .pathHead .button {background:#fff;color:#10574f}
+.workspace .pathHead .button:hover {color:#0e564e;background:#ddfaf0}
+.pathBody {padding:22px 30px 14px}
+.pathHeading {flex-wrap:wrap;margin-bottom:12px}
+.pathHeading strong {font-size:18px}
+.pathHeading small,.pathTitle small {font-size:13px;color:#526e69}
+.pathHeading a {margin-left:auto;color:#126b60;font-weight:700;font-size:14px}
+.pathItem {position:relative;display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;padding:14px 0}
+.pathItem:not(:last-child)::before {content:'';position:absolute;left:17px;top:50%;height:100%;border-left:2px solid #cbe2de}
+.pathMark {position:relative;justify-content:center;width:36px;height:36px;border-radius:50%;background:#e3f3ed;color:#11776a}
+.pathItem.current .pathMark {background:#14766a;color:white}
+.pathTitle {display:grid;gap:4px;font-weight:650;min-width:0}
+.pathTitle small {font-weight:500}
+.pathTitle a:hover {text-decoration:underline}
+@container(max-width:460px){
+  .coursePath .pathHead,.coursePath .pathBody {padding:20px}
+  .pathHeading small {order:3;width:100%}
+  .pathItem {grid-template-columns:36px 1fr}
+  .pathLinks {grid-column:2}
+}
+.pathHeading a {display:inline-flex;align-items:center;gap:4px}
+.workspace .pathHead .button {width:fit-content}
+@container(min-width:620px){
+  .coursePath .pathHead {display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;align-items:center;padding-block:34px}
+  .workspace .coursePath h2 {margin-bottom:0}
+  .pathHead .button {grid-column:2;grid-row:1/3}
+}
+.pathHead .courseDuration { display:block; margin-top:10px; color:#e1faf3; font-size:15px; }
+@container(min-width:620px){
+  .pathHead:has(.courseDuration) .button {grid-row:1/4; grid-column:2}
+}
+@container(max-width:619px){
+  .pathHead:has(.courseDuration) {display:flex; flex-direction:column; align-items:flex-start}
+  .pathHead:has(.courseDuration) h2 {margin-bottom:0}
+  .pathHead:has(.courseDuration) .button {order:1; margin-top:18px}
+}

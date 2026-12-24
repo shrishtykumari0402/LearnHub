@@ -1,0 +1,590 @@
+:where(body:not(:has(.lh))) .portal {
+  --nav: clamp(60px, 9dvh, 86px);
+  --gap: clamp(18px, 4dvh, 48px);
+  --pad: clamp(18px, min(2vw, 3.2dvh), 36px);
+  min-height: 100dvh;
+  color: #1b2243;
+  background: #f5f6fb;
+}
+:where(body:not(:has(.lh))) .portalWidth {
+  width: min(88%, 1380px);
+  margin: auto;
+}
+:where(body:not(:has(.lh))) .portalNav {
+  background: #fff;
+  box-shadow: inset 0 -1px #e3e5ef;
+}
+:where(body:not(:has(.lh))) .portalNav > .between {
+  height: var(--nav);
+}
+:where(body:not(:has(.lh))) .portal .brand {
+  font-size: clamp(20px, 1.7vw, 28px);
+}
+:where(body:not(:has(.lh))) .portal .brand svg {
+  fill: none;
+  stroke: #4c499f;
+  width: 1.35em;
+  height: 1.35em;
+}
+:where(body:not(:has(.lh))) .portalNav .actions {
+  gap: 22px;
+}
+:where(body:not(:has(.lh))) .modeFlag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: #575582;
+  font-size: 0.9rem;
+  padding-right: 22px;
+  border-right: 1px solid #d9dbea;
+}
+:where(body:not(:has(.lh))) .modeFlag:before {
+  content: "";
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+  background: #7976be;
+}
+:where(body:not(:has(.lh))) .portal .plain {
+  font-weight: 550;
+  gap: 8px;
+  padding: 6px 0;
+}
+:where(body:not(:has(.lh))) .portal .plain svg {
+  width: 17px;
+  height: 17px;
+}
+:where(body:not(:has(.lh))) .portalBody {
+  padding-block: var(--gap);
+}
+:where(body:not(:has(.lh))) .intro {
+  position: relative;
+  isolation: isolate;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #302f71;
+  display: flex;
+  align-items: center;
+}
+
+:where(body:not(:has(.lh))) .preview .intro {
+  min-height: clamp(190px, 36dvh, 414px);
+}
+:where(body:not(:has(.lh))) .introText {
+  padding: var(--pad) 4.6%;
+  color: white;
+}
+:where(body:not(:has(.lh))) .introKicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(10px, 0.74vw, 13px);
+  color: #e0dfff;
+  text-transform: uppercase;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+}
+:where(body:not(:has(.lh))) .introKicker:before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: #bbb5ff;
+}
+:where(body:not(:has(.lh))) .intro h1 {
+  font-size: clamp(35px, min(4vw, 7.4dvh), 70px);
+  letter-spacing: -0.052em;
+  line-height: 1.12;
+  margin: clamp(10px, 2dvh, 25px) 0;
+  font-weight: 650;
+}
+:where(body:not(:has(.lh))) .intro h1 span {
+  color: #d6d1ff;
+}
+:where(body:not(:has(.lh))) .intro p {
+  color: #f2f1ff;
+  line-height: 1.55;
+  max-width: min(42vw, 46ch);
+  font-size: clamp(15px, 1.12vw, 19px);
+  margin: 0;
+}
+:where(body:not(:has(.lh))) .chooser {
+  margin-top: var(--gap);
+}
+:where(body:not(:has(.lh))) .chooser h2 {
+  font-size: clamp(21px, 1.77vw, 30px);
+  letter-spacing: -0.038em;
+  font-weight: 650;
+}
+:where(body:not(:has(.lh))) .roleGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(14px, 1.6vw, 26px);
+  margin-top: clamp(12px, 2.3dvh, 24px);
+}
+:where(body:not(:has(.lh))) .roleChoice {
+  background: white;
+  color: inherit;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  gap: clamp(12px, 2dvh, 24px);
+  border-radius: 15px;
+  padding: var(--pad);
+  border: 1px solid #dfe1ee;
+  box-shadow: 0 4px 14px #20255306;
+  transition:
+    box-shadow 0.18s,
+    border-color 0.18s,
+    transform 0.18s;
+}
+:where(body:not(:has(.lh))) .roleChoice:hover,
+:where(body:not(:has(.lh))) .roleChoice:focus-visible {
+  background: white;
+  border-color: #9993d6;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 27px #2a265718;
+}
+:where(body:not(:has(.lh))) .roleTitle,
+:where(body:not(:has(.lh))) .roleTitle span,
+:where(body:not(:has(.lh))) .enter {
+  display: flex;
+  align-items: center;
+}
+:where(body:not(:has(.lh))) .roleTitle {
+  gap: 15px;
+  font-size: clamp(20px, 1.5vw, 26px);
+  letter-spacing: -0.03em;
+  font-weight: 650;
+}
+:where(body:not(:has(.lh))) .roleTitle span {
+  background: #eeecff;
+  color: #5048a0;
+  width: clamp(39px, 5.8dvh, 55px);
+  aspect-ratio: 1;
+  border-radius: 11px;
+  justify-content: center;
+}
+:where(body:not(:has(.lh))) .roleTitle svg {
+  width: 54%;
+  height: 54%;
+}
+:where(body:not(:has(.lh))) .roleChoice:nth-child(2) .roleTitle span {
+  color: #31666d;
+  background: #e5f3f2;
+}
+:where(body:not(:has(.lh))) .roleChoice:nth-child(3) .roleTitle span {
+  color: #425b91;
+  background: #e9effa;
+}
+:where(body:not(:has(.lh))) .roleInfo {
+  font-weight: 450;
+  line-height: 1.5;
+  color: #555f77;
+  font-size: clamp(14px, 1vw, 17px);
+  flex: 1;
+}
+:where(body:not(:has(.lh))) .enter {
+  color: #464393;
+  justify-content: space-between;
+  border-top: 1px solid #eaebf2;
+  font-weight: 650;
+  font-size: clamp(14px, 0.98vw, 16px);
+  padding-top: clamp(10px, 2dvh, 21px);
+}
+:where(body:not(:has(.lh))) .enter svg {
+  transition: transform 0.2s;
+}
+:where(body:not(:has(.lh))) .roleChoice:hover .enter svg {
+  transform: translateX(4px);
+}
+:where(body:not(:has(.lh))) .portal li {
+  padding: 6px;
+  line-height: 1.55;
+}
+:where(body:not(:has(.lh))) .signin .portalBody {
+  min-height: calc(100dvh - var(--nav));
+  display: grid;
+  grid-template-columns: 1.18fr 1fr;
+  max-width: 1100px;
+  align-content: center;
+}
+:where(body:not(:has(.lh))) .signin .intro {
+  border-radius: 18px 0 0 18px;
+  align-items: end;
+}
+
+:where(body:not(:has(.lh))) .signin .introText {
+  padding: 9%;
+}
+:where(body:not(:has(.lh))) .signin .intro h1 {
+  font-size: clamp(39px, 4vw, 58px);
+}
+:where(body:not(:has(.lh))) .signin .intro p {
+  max-width: 100%;
+}
+:where(body:not(:has(.lh))) .loginBox {
+  background: white;
+  border: 1px solid #e8e7f7;
+  padding: clamp(25px, 3.4vw, 54px);
+  border-radius: 0 18px 18px 0;
+}
+:where(body:not(:has(.lh))) .loginBox form {
+  margin: 24px 0;
+}
+:where(body:not(:has(.lh))) .loginBox p:last-child {
+  margin-bottom: 0;
+}
+@media (max-height: 730px) and (min-width: 761px) {
+  :where(body:not(:has(.lh))) .portal {
+    --nav: 56px;
+    --gap: 3.2dvh;
+    --pad: clamp(13px, 2.65dvh, 19px);
+  }
+  :where(body:not(:has(.lh))) .preview .intro {
+    min-height: 34dvh;
+  }
+  :where(body:not(:has(.lh))) .roleGrid {
+    margin-top: 12px;
+  }
+  :where(body:not(:has(.lh))) .roleChoice {
+    gap: 10px;
+  }
+  :where(body:not(:has(.lh))) .roleTitle span {
+    width: 36px;
+  }
+}
+@media (max-height: 570px) and (min-width: 761px) {
+  :where(body:not(:has(.lh))) .portal {
+    --nav: 48px;
+    --gap: 12px;
+    --pad: 12px;
+  }
+  :where(body:not(:has(.lh))) .preview .intro {
+    min-height: 29dvh;
+  }
+  :where(body:not(:has(.lh))) .preview .intro h1 {
+    font-size: 32px;
+    margin: 6px 0;
+  }
+  :where(body:not(:has(.lh))) .preview .intro p {
+    font-size: 14px;
+  }
+  :where(body:not(:has(.lh))) .roleChoice {
+    gap: 6px;
+  }
+  :where(body:not(:has(.lh))) .roleGrid {
+    margin-top: 6px;
+  }
+  :where(body:not(:has(.lh))) .enter {
+    padding-top: 6px;
+  }
+  :where(body:not(:has(.lh))) .roleTitle span {
+    width: 30px;
+  }
+}
+@media (max-width: 1100px) {
+  :where(body:not(:has(.lh))) .portalWidth {
+    width: 92%;
+  }
+  :where(body:not(:has(.lh))) .roleInfo {
+    font-size: 14px;
+  }
+  :where(body:not(:has(.lh))) .roleTitle {
+    gap: 10px;
+  }
+}
+@media (max-width: 760px) {
+  :where(body:not(:has(.lh))) .portal {
+    --nav: 60px;
+    --gap: 18px;
+  }
+  :where(body:not(:has(.lh))) .portalNav .actions {
+    gap: 8px;
+  }
+  :where(body:not(:has(.lh))) .modeFlag {
+    padding: 0;
+    border: 0;
+    font-size: 12px;
+  }
+  :where(body:not(:has(.lh))) .portalNav .plain {
+    font-size: 0;
+    gap: 0;
+    padding: 6px;
+  }
+  :where(body:not(:has(.lh))) .portalNav .plain svg {
+    width: 20px;
+    height: 20px;
+  }
+  :where(body:not(:has(.lh))) .introText {
+    padding: 22px 5%;
+  }
+  :where(body:not(:has(.lh))) .intro h1 {
+    font-size: clamp(26px, 6.5vw, 38px);
+    margin: 11px 0;
+  }
+  :where(body:not(:has(.lh))) .introKicker {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+  }
+  :where(body:not(:has(.lh))) .introKicker:before {
+    width: 15px;
+  }
+  :where(body:not(:has(.lh))) .intro p {
+    font-size: 14px;
+    max-width: 32ch;
+  }
+  :where(body:not(:has(.lh))) .preview .intro {
+    min-height: 0;
+  }
+
+  :where(body:not(:has(.lh))) .chooser .plain {
+    font-size: 12px;
+    gap: 5px;
+  }
+  :where(body:not(:has(.lh))) .chooser h2 {
+    font-size: 18px;
+  }
+  :where(body:not(:has(.lh))) .roleGrid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 11px;
+  }
+  :where(body:not(:has(.lh))) .roleChoice {
+    padding: 15px 17px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+  }
+  :where(body:not(:has(.lh))) .roleTitle {
+    font-size: 18px;
+  }
+  :where(body:not(:has(.lh))) .roleTitle span {
+    width: 33px;
+  }
+  :where(body:not(:has(.lh))) .roleInfo {
+    grid-column: 1/-1;
+  }
+  :where(body:not(:has(.lh))) .enter {
+    padding: 0;
+    border: 0;
+    grid-area: 1/2;
+    font-size: 13px;
+    gap: 4px;
+  }
+  :where(body:not(:has(.lh))) .enter svg {
+    width: 16px;
+  }
+  :where(body:not(:has(.lh))) .signin .portalBody {
+    display: block;
+    max-width: 500px;
+  }
+  :where(body:not(:has(.lh))) .signin .intro {
+    display: none;
+  }
+  :where(body:not(:has(.lh))) .loginBox {
+    border-radius: 15px;
+  }
+}
+@media (min-width: 761px) {
+  :where(body:not(:has(.lh))) .preview .portalBody {
+    min-height: calc(100dvh - var(--nav));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  :where(body:not(:has(.lh))) .preview .intro {
+    flex: 1;
+    max-height: min(43dvh, 470px);
+  }
+  :where(body:not(:has(.lh))) .preview .intro p {
+    max-width: min(39vw, 46ch);
+  }
+}
+@media (min-width: 761px) and (min-height: 650px) and (max-height: 730px) {
+  :where(body:not(:has(.lh))) .portal {
+    --pad: 3.2dvh;
+    --gap: 4dvh;
+  }
+  :where(body:not(:has(.lh))) .roleChoice {
+    gap: 14px;
+  }
+}
+@media (max-width: 760px) and (min-height: 735px) {
+  :where(body:not(:has(.lh))) .preview .intro {
+    min-height: 23dvh;
+  }
+  :where(body:not(:has(.lh))) .roleChoice {
+    padding-block: clamp(15px, 2.5dvh, 27px);
+    gap: 12px;
+  }
+  :where(body:not(:has(.lh))) .roleGrid {
+    gap: 14px;
+  }
+}
+:where(body:not(:has(.lh))) .intro {
+  background:
+    radial-gradient(ellipse at 95% 80%, #a599e8, transparent 52%),
+    linear-gradient(115deg, #292c70, #4b46a0 55%, #6b60be);
+}
+:where(body:not(:has(.lh))) .intro .waves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #e3dbff55;
+  stroke-width: 0.8;
+  z-index: -1;
+  mask-image: linear-gradient(90deg, transparent 17%, black 64%);
+}
+:where(body:not(:has(.lh))) .signin .waves {
+  transform: scaleY(-1);
+  mask-image: linear-gradient(0deg, transparent, black);
+}
+:where(body:not(:has(.lh))) .snapshot {
+  position: absolute;
+  right: 6%;
+  width: min(37%, 438px);
+  color: #21234a;
+  background: linear-gradient(115deg, #fff, #f4f3ff);
+  box-shadow:
+    0 18px 40px #21195540,
+    0 0 0 7px #ffffff20;
+  border-radius: 16px;
+  padding: clamp(14px, 2.3dvh, 28px);
+  font-size: clamp(13px, 1.02vw, 17px);
+}
+:where(body:not(:has(.lh))) .previewBar,
+:where(body:not(:has(.lh))) .sampleBody {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+:where(body:not(:has(.lh))) .previewBar strong {
+  font-weight: 650;
+  color: #534da2;
+  margin-right: auto;
+}
+:where(body:not(:has(.lh))) .previewBar button {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #dfdeee;
+  background: #fff;
+  color: #44418d;
+}
+:where(body:not(:has(.lh))) .previewBar button:hover {
+  background: #e4e1ff;
+}
+:where(body:not(:has(.lh))) .previewBar svg {
+  width: 16px;
+}
+:where(body:not(:has(.lh))) .sampleBody {
+  gap: 5%;
+  padding: clamp(12px, 2dvh, 25px) 0;
+}
+:where(body:not(:has(.lh))) .sampleRing {
+  flex: none;
+  width: clamp(54px, min(6.8vw, 10dvh), 102px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(#6359c4 var(--progress), #e4e2f5 0);
+  border-radius: 50%;
+}
+:where(body:not(:has(.lh))) .sampleRing span {
+  display: grid;
+  place-items: center;
+  background: #fff;
+  width: 80%;
+  height: 80%;
+  border-radius: 50%;
+  font-size: 1.18em;
+  font-weight: 750;
+}
+:where(body:not(:has(.lh))) .sampleDetails {
+  min-width: 0;
+}
+:where(body:not(:has(.lh))) .sampleDetails b {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+  font-size: 1.2em;
+  letter-spacing: -0.025em;
+}
+:where(body:not(:has(.lh))) .sampleDetails small {
+  font-size: 0.9em;
+  margin-top: 4px;
+}
+:where(body:not(:has(.lh))) .sampleFoot {
+  border-top: 1px solid #e5e4f2;
+  padding-top: 1em;
+  font-size: 0.88em;
+  color: #525773;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 1000px), (max-height: 625px) {
+  :where(body:not(:has(.lh))) .snapshot {
+    right: 4%;
+    width: 39%;
+    padding: 12px 16px;
+  }
+  :where(body:not(:has(.lh))) .sampleFoot {
+    display: none;
+  }
+  :where(body:not(:has(.lh))) .sampleBody {
+    padding: 8px 0 0;
+  }
+  :where(body:not(:has(.lh))) .sampleDetails b {
+    font-size: 1.06em;
+  }
+  :where(body:not(:has(.lh))) .sampleRing {
+    width: 51px;
+  }
+}
+@media (max-width: 760px) {
+  :where(body:not(:has(.lh))) .snapshot {
+    position: relative;
+    right: auto;
+    width: 90%;
+    margin: 0 auto 18px;
+    box-shadow: none;
+  }
+  :where(body:not(:has(.lh))) .preview .intro {
+    display: block;
+  }
+  :where(body:not(:has(.lh))) .preview .introText {
+    padding: 15px 5%;
+  }
+  :where(body:not(:has(.lh))) .preview .intro p {
+    display: none;
+  }
+  :where(body:not(:has(.lh))) .preview .intro h1 {
+    margin-bottom: 0;
+  }
+  :where(body:not(:has(.lh))) .preview .sampleBody {
+    gap: 12px;
+  }
+  :where(body:not(:has(.lh))) .preview .sampleRing {
+    width: 43px;
+  }
+  :where(body:not(:has(.lh))) .preview .introKicker {
+    display: none;
+  }
+}
+@media (max-width: 760px) and (max-height: 800px) {
+  :where(body:not(:has(.lh))) .preview .roleChoice {
+    padding-block: 12px;
+    gap: 6px;
+  }
+  :where(body:not(:has(.lh))) .preview .roleGrid {
+    gap: 9px;
+  }
+}

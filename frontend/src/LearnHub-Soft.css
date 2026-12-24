@@ -1,0 +1,37 @@
+/* LearnHub dashboard palette. Import after the other styles in main.jsx. */
+.workspace aside {
+  background: #f8fbfa;
+  border-right: 1px solid #dce8e5;
+  color: #203d40;
+}
+.workspace aside .brand { color: #1c383c; }
+.workspace aside .brand span { color: #137269; }
+.workspace aside .eyebrow,
+.workspace aside .railID small { color: #536e70; }
+.workspace aside .railID { border-color: #d8e6e3; }
+.workspace aside nav a,
+.workspace aside .exit { color: #344f52; }
+.workspace aside nav a:hover,
+.workspace aside .exit:hover { background: #eaf3f1; color: #155d56; }
+.workspace aside nav a.active {
+  background: #d7eee8;
+  color: #105c55;
+  box-shadow: none;
+  font-weight: 650;
+}
+.workspace .cover,
+.workspace .hero {
+  background: linear-gradient(110deg, #eaf5f2, #d8ece9);
+  color: #193e40;
+  border: 1px solid #d3e7e2;
+}
+.workspace .cover svg,
+.workspace .hero .eyebrow { color: #166b63; }
+.workspace .cover span { color: #295854; font-weight: 600; }
+.workspace .hero p { color: #385d5b; }
+.workspace .hero h2 { color: #153e3d; }
+.workspace .hero .button { background: #146e65; color: #fff; }
+.workspace .hero .button:hover { background: #105951; color: #fff; }
+.workspace .hero progress { accent-color: #14766a; }
+.workspace .hero progress::-webkit-progress-bar { background: #c0d9d5; }
+.workspace .hero progress::-webkit-progress-value { background: #14766a; }
