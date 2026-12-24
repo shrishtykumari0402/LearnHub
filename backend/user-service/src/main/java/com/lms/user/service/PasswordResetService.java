@@ -4,7 +4,6 @@ import java.security.SecureRandom;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.http.HttpStatus;
@@ -24,17 +23,20 @@ import com.lms.user.dto.ResetPasswordRequest;
 @Service
 public class PasswordResetService {
 
-    @Autowired
-    private UserRepository userRepository;
+    private final UserRepository userRepository;
 
-    @Autowired
-    private PasswordResetOtpRepository otpRepository;
+    private final PasswordResetOtpRepository otpRepository;
 
-    @Autowired
-    private PasswordEncoder passwordEncoder;
+    private final PasswordEncoder passwordEncoder;
 
-    @Autowired
-    private NotificationClient notificationClient;
+    private final NotificationClient notificationClient;
+
+    public PasswordResetService(UserRepository userRepository, PasswordResetOtpRepository otpRepository, PasswordEncoder passwordEncoder, NotificationClient notificationClient) {
+        this.userRepository = userRepository;
+        this.otpRepository = otpRepository;
+        this.passwordEncoder = passwordEncoder;
+        this.notificationClient = notificationClient;
+    }
 
     private SecureRandom random = new SecureRandom();
 

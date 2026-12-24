@@ -2,7 +2,6 @@ package com.lms.user.config;
 
 import jakarta.servlet.DispatcherType;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -13,8 +12,11 @@ import org.springframework.security.oauth2.server.resource.authentication.JwtAut
 @Configuration
 public class SecurityConfig {
 
-    @Autowired
-    private JwtAuthenticationConverter jwtConverter;
+    private final JwtAuthenticationConverter jwtConverter;
+
+    public SecurityConfig(JwtAuthenticationConverter jwtConverter) {
+        this.jwtConverter = jwtConverter;
+    }
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
